@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  sandbox-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hynox-sandbox-engine
+    restart: always
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      - PORT=4000
+      - SANDBOX_ENGINE_API_KEY=${SANDBOX_ENGINE_API_KEY}
+    volumes:
+      # Mount host Docker socket so the container can control the host Docker daemon
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Mount host /tmp directory to the container /tmp so that temp files created by
+      # this app are readable by the sibling containers spawned on the host.
+      - /tmp:/tmp
